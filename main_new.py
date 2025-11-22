@@ -72,8 +72,8 @@ if not os.path.exists(MODEL_FILE):
     model = RandomForestRegressor(random_state=42)
     model.fit(housing_prepared , housing_lables)
 
-    joblib.dump(model , MODEL_FILE)
-    joblib.dump(pipeline, PIPELINE_FILE)
+    joblib.dump(model , MODEL_FILE, compress=3)
+    joblib.dump(pipeline, PIPELINE_FILE, compress=3)
 
     print('Model is trained. CONGRATS')
 
