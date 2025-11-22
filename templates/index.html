@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Price Prediction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-900 to-purple-900 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white/10 backdrop-blur-xl p-10 rounded-3xl shadow-2xl w-[450px] text-white">
+        
+        <h2 class="text-3xl font-bold mb-6 text-center">🏡 House Price Prediction</h2>
+
+        <form action="/predict" method="post" class="space-y-4">
+
+            <!-- Numeric Inputs -->
+            <div>
+                <label class="block mb-1 font-semibold">
+                    Longitude (-124.35 to -114.31)
+                </label>
+                <input type="number" step="0.01" name="longitude" required 
+                       min="-124.35" max="-114.31"
+                       class="w-full p-3 rounded-xl bg-white/20 text-white outline-none">
+            </div>
+
+            <div>
+                <label class="block mb-1 font-semibold">
+                    Latitude (32.54 to 41.95)
+                </label>
+                <input type="number" step="0.01" name="latitude" required 
+                       min="32.54" max="41.95"
+                       class="w-full p-3 rounded-xl bg-white/20 text-white outline-none">
+            </div>
+
+            <div>
+                <label class="block mb-1 font-semibold">
+                    Median Age (1 to 52 years)
+                </label>
+                <input type="range" name="housing_median_age" min="1" max="52" value="20"
+                    class="w-full">
+                <p id="ageVal" class="text-sm mt-1">20 years</p>
+            </div>
+
+            <div>
+                <label class="block mb-1 font-semibold">
+                    Total Rooms (2 to 39,000)
+                </label>
+                <input type="number" name="total_rooms" required min="2" max="39000"
+                       class="w-full p-3 rounded-xl bg-white/20 text-white outline-none">
+            </div>
+
+            <div>
+                <label class="block mb-1 font-semibold">
+                    Total Bedrooms (1 to 6,440)
+                </label>
+                <input type="number" name="total_bedrooms" required min="1" max="6440"
+                       class="w-full p-3 rounded-xl bg-white/20 text-white outline-none">
+            </div>
+
+            <div>
+                <label class="block mb-1 font-semibold">
+                    Population (3 to 35,000)
+                </label>
+                <input type="number" name="population" required min="3" max="35000"
+                       class="w-full p-3 rounded-xl bg-white/20 text-white outline-none">
+            </div>
+
+            <div>
+                <label class="block mb-1 font-semibold">
+                    Households (1 to 6,000)
+                </label>
+                <input type="number" name="households" required min="1" max="6000"
+                       class="w-full p-3 rounded-xl bg-white/20 text-white outline-none">
+            </div>
+
+            <div>
+                <label class="block mb-1 font-semibold">
+                    Median Income ($5k to $150k)
+                </label>
+                <input type="range" name="median_income" min="0.5" max="15" step="0.1" value="5"
+                       class="w-full">
+                <p id="incomeVal" class="text-sm mt-1">$50,000</p>
+            </div>
+
+            <!-- Dropdown for Ocean Proximity -->
+            <div>
+                <label class="block mb-1 font-semibold">Ocean Proximity</label>
+                <select name="ocean_proximity" 
+                        class="w-full p-3 rounded-xl bg-white/20 text-white outline-none">
+                    <option value="INLAND">INLAND</option>
+                    <option value="<1H OCEAN">< 1H OCEAN</option>
+                    <option value="NEAR OCEAN">NEAR OCEAN</option>
+                    <option value="NEAR BAY">NEAR BAY</option>
+                    <option value="ISLAND">ISLAND</option>
+                </select>
+            </div>
+
+            <button
+                class="w-full p-3 bg-blue-500 hover:bg-blue-600 rounded-xl font-bold text-lg mt-4">
+                Predict Price
+            </button>
+        </form>
+    </div>
+
+<script>
+    const ageSlider = document.querySelector("input[name='housing_median_age']");
+    const ageVal = document.getElementById("ageVal");
+
+    const incomeSlider = document.querySelector("input[name='median_income']");
+    const incomeVal = document.getElementById("incomeVal");
+
+    ageSlider.addEventListener("input", () => {
+        ageVal.textContent = ageSlider.value + " years";
+    });
+
+    incomeSlider.addEventListener("input", () => {
+        incomeVal.textContent = "$" + (incomeSlider.value * 10000).toLocaleString();
+    });
+</script>
+
+</body>
+</html>

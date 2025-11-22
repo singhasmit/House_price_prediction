@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Predicted Price</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 10px rgba(255,255,255,0.2); }
+            50% { box-shadow: 0 0 30px rgba(255,255,255,0.6); }
+            100% { box-shadow: 0 0 10px rgba(255,255,255,0.2); }
+        }
+        .glow {
+            animation: glowPulse 2s infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-green-700 to-blue-700 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white/10 backdrop-blur-xl p-10 rounded-3xl shadow-2xl w-[450px] text-white fade-in glow text-center">
+
+        <h1 class="text-4xl font-bold mb-4">🎉 Prediction Successful!</h1>
+
+        <p class="text-xl mb-2">The estimated value of the house is:</p>
+
+        <h2 class="text-5xl font-extrabold text-yellow-300 drop-shadow-lg mb-6">
+            ${{ price }}
+        </h2>
+
+        <p class="text-lg opacity-80 mb-8">✨ Congratulations! Your dream house price is here!</p>
+
+        <a href="/" 
+           class="px-6 py-3 bg-white/20 hover:bg-white/30 rounded-xl text-white font-semibold shadow-lg transition">
+           🔙 Predict Again
+        </a>
+    </div>
+
+<script>
+    // Fire Confetti Animation When Page Loads
+    setTimeout(() => {
+        confetti({
+            particleCount: 120,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+    }, 400);
+</script>
+
+</body>
+</html>
